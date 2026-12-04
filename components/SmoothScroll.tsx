@@ -45,7 +45,8 @@ export default function SmoothScroll() {
 
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // ease in-out: a calm start and landing
     const sections = () =>
-      [...document.querySelectorAll<HTMLElement>("main > section, body footer")].map((s) => {
+      // a pinned section is moved into a pin spacer, so match it there too
+      [...document.querySelectorAll<HTMLElement>("main > section, main > .pin-spacer > section, body footer")].map((s) => {
         // a pinned section is wrapped in a pin spacer: measure the wrapper
         const el = s.parentElement?.classList.contains("pin-spacer") ? s.parentElement : s;
         const r = el.getBoundingClientRect();

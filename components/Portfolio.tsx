@@ -79,7 +79,7 @@ export default function Portfolio() {
   const order = new Map(visible.map((p, i) => [p.slug, i]));
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="grain relative bg-limestone py-24 text-charcoal md:py-36">
+    <section id="projects" aria-labelledby="projects-title" className="grain relative bg-paper-deep py-24 text-charcoal md:py-36">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-8">

@@ -30,7 +30,6 @@ const PANELS: Panel[] = [
 ];
 
 /** A soft shared grade: colours stay distinct but muted and warm, never punchy. */
-const GRADE = "[filter:saturate(.8)_contrast(.96)_sepia(.06)]";
 
 /** The centre building's frame, as clip-path insets (top right bottom left). */
 const frame = () =>
@@ -99,12 +98,12 @@ export default function FlyThrough() {
   }
 
   return (
-    <section ref={root} aria-label="A journey into the building" className="relative h-[440vh] bg-ivory">
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-ivory">
+    <section ref={root} aria-label="A journey into the building" className="relative h-[440vh] bg-paper">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-paper">
         {/* Soft ground and light */}
         <div
           className="absolute inset-0"
-          style={{ background: "radial-gradient(60% 55% at 50% 62%, #fbf9f4, transparent 75%), linear-gradient(180deg,#efebe3 0%,#f4f1ea 55%,#e6e1d7 100%)" }}
+          style={{ background: "radial-gradient(60% 55% at 50% 62%, #e6e6e4, transparent 75%), linear-gradient(180deg,#d4d4d2 0%,#d9d9d7 55%,#cfcfcd 100%)" }}
           aria-hidden
         />
 
@@ -114,11 +113,11 @@ export default function FlyThrough() {
             key={p.img.src}
             className={`ft-${p.depth} ft-${p.side} absolute ${p.cls} ${p.depth === "near" ? "z-[3]" : "z-[1]"} ${
               p.side === "l" ? "origin-right" : "origin-left"
-            } overflow-hidden rounded-[14px] shadow-[0_28px_60px_-24px_rgba(16,17,16,.35)] ${p.depth === "far" ? "hidden sm:block" : ""}`}
+            } overflow-hidden rounded-[14px] shadow-[0_28px_60px_-24px_rgba(15,15,15,.35)] ${p.depth === "far" ? "hidden sm:block" : ""}`}
             aria-hidden
           >
             <div className="ft-img absolute inset-y-0 -inset-x-[9%]">
-              <Image src={p.img.src} alt="" fill loading="eager" sizes={p.depth === "near" ? "(min-width: 640px) 80vw, 240vw" : "60vw"} quality={90} className={`object-cover ${GRADE}`} style={{ objectPosition: p.pos }} />
+              <Image src={p.img.src} alt="" fill loading="eager" sizes={p.depth === "near" ? "(min-width: 640px) 80vw, 240vw" : "60vw"} quality={90} className={"object-cover"} style={{ objectPosition: p.pos }} />
             </div>
           </div>
         ))}
@@ -126,7 +125,7 @@ export default function FlyThrough() {
         {/* The building we fly towards, then into */}
         <div className="ft-dest absolute inset-0 z-[4] [clip-path:inset(26%_35%_16%_35%_round_14px)] max-sm:[clip-path:inset(30%_22%_20%_22%_round_14px)] [will-change:clip-path]">
           <div className="ft-dest-img absolute inset-0 origin-[58%_68%]">
-            <Image src={DEST.src} alt="" fill loading="eager" sizes="(min-width: 768px) 200vw, 450vw" quality={90} className={`object-cover object-[45%_50%] ${GRADE}`} />
+            <Image src={DEST.src} alt="" fill loading="eager" sizes="(min-width: 768px) 200vw, 450vw" quality={90} className={"object-cover object-[45%_50%]"} />
           </div>
           <div className="ft-dest-shade absolute inset-0 bg-ink opacity-0" />
         </div>

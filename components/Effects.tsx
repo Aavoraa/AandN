@@ -138,7 +138,7 @@ export default function Effects() {
     <div
       ref={bar}
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-bronze/60 via-bronze to-[#e2cca6] motion-reduce:hidden"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-concrete/50 via-concrete to-white motion-reduce:hidden"
     />
   );
 }

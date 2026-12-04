@@ -4,6 +4,12 @@ Website for A&N Establishments, a Chennai construction company. It covers apartm
 
 Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger and Lenis.
 
+## Colours
+
+The site is monochrome: charcoal black, greys and whites, set once in the `@theme` block of `app/globals.css`. The token names (`ivory`, `limestone`, `bronze`…) are kept from the first design so no component had to change; `bronze` is now the grey accent (#777775) and `ivory` the off-white used for text on dark (#f5f5f4); light sections use the grey `paper` (#d9d9d7) and `paper-deep` (#cfcfcd). Change the values there to re-tint the whole site. Form errors stay a muted red so they can still be noticed.
+
+Every photo goes through one grade, `--photo-grade` at the top of `app/globals.css`: colour is toned down (`saturate(0.5)`) so photos sit with the grey palette without turning black and white. Lower the number for greyer photos, raise it towards 1 for full colour. SVG files and the hero building (only lightly toned down, `saturate(0.6)` in the `.hero-building` rule) are left out of it, and a filter class on an individual image overrides the grade.
+
 ## Run it
 
 ```powershell
@@ -33,8 +39,14 @@ Edit each entry in `projects`. Set `sample: false` (or remove it) and fill in th
 ### Using your own photography
 Put files in `public/projects/…` and point `src` at them, e.g. `{ src: "/projects/velachery-01.jpg", alt: "…" }`. Next.js serves them optimised as AVIF/WebP at the right size for each screen. Every image is served at quality 90 (`images.qualities: [90]` in `next.config.ts`), and stock photos are fetched at 3840 px, so use originals at least 3000 px wide. If you change a layout, keep each image's `sizes` at least as wide as the image is drawn, including any crop, zoom or parallax. The current pictures are free-licence Unsplash photos, used only to demonstrate the layout.
 
-### Hero ("Aesthetic Nirvana")
-"AESTHETIC" is set in spaced capitals between bronze rules, and "Nirvana" is in the brand script; together they form the page heading. The whole building (never cropped) rises from the bottom edge of the hero and fills the height left under the name. On desktop the intro text and buttons sit in the open sky either side of the tower; on phones they sit between the name and the building. The building is a transparent cut-out at `public/hero/campus.webp`, set in `content/site.ts` as `hero.building`. To change it, add a new transparent WebP/PNG under a **new file name** (Next.js caches optimised images by URL), update `hero.building`, and set the new image's pixel size in the `width`/`height` props in `components/Hero.tsx`.
+**Freepik images.** `buildFrame`, `buildSlabs`, `buildScaffold`, `detailSteps`, `detailLight`, `detailCurve` and `detailShadow` are free AI-generated renders from Freepik’s *Neo-brutalism inspired building* series, stored in `public/freepik/`. The free licence requires the credit link in the footer bar. The files there are the 740 px previews; for sharp results on large screens, sign in to a free Freepik account, download the originals (series “Neo-brutalism inspired building” on freepik.com) and replace the matching `concrete-*.webp` files (any format works if you update the paths in `content/site.ts`).
+
+### Hero
+The hero is charcoal black. On desktop, the two-line headline, a short quote under it and the two buttons sit on the left (edit the wording in `hero.headline` and `hero.quote` in `content/site.ts`); "What we build" (the four services, in order) sits on the right; and the whole building (never cropped) rises from the bottom edge between them, over a faint drafting grid. The city sits beside the small label above the headline, and a scroll cue sits in the bottom-right corner. On phones the copy stacks above the building. The page's `<h1>` is the headline, with the company name and "Aesthetic Nirvana" included for screen readers and search engines.
+
+The "Aesthetic Nirvana" line no longer appears in the hero. It appears as a small tag (`BrandTag` in `components/motion.tsx`) beside the section labels of "Who we are" and "Project enquiry", and in the footer and logo.
+
+The building is a transparent cut-out at `public/hero/campus.webp`, set in `content/site.ts` as `hero.building`. To change it, add a new transparent WebP/PNG under a **new file name** (Next.js caches optimised images by URL), update `hero.building`, and set the new image's pixel size in the `width`/`height` props in `components/Hero.tsx`.
 
 ### Fly-through ("between the buildings, into the building")
 `components/FlyThrough.tsx` is a scroll-driven camera move. It starts on a street of framed building photos with a centre building between them. As you scroll, the side buildings part (near ones faster than far ones), the centre building opens out to fill the screen, and the camera drives in to the interior. The photos come from `images` in `content/site.ts`: the side panels use the `PANELS` list at the top of the component (residential photos, each in its own calm colour under one soft grade, laid out symmetrically), the centre building is `images.aptAvenue` and the interior is `images.interiorLiving`. These are loaded at full resolution (3840 px, quality 90) so they stay sharp on large and high-density screens. With reduced motion, only the interior and its caption are shown.
@@ -73,7 +85,7 @@ public/brand/   logo SVGs extracted from the official visiting card (mark, wordm
 
 **Mouse-wheel paging** (in `components/SmoothScroll.tsx`): one flick of the mouse wheel (or one trackpad swipe) moves one step. A section that fits the screen is one step, so the flick goes straight to the next section. Taller sections, including the scroll-driven fly-through, process and details, are paged through about a screen at a time, so no content is skipped and their animations play step by step. Touch, keyboard and the scrollbar keep normal scrolling, with a gentle snap: stopping within half a screen of a section's start (`SNAP_RANGE`) glides to it. The project dialog and the mobile menu keep their own scrolling.
 
-A thin bronze line at the top of the window shows scroll progress. CSS classes `hover-list` (lists) and `hover-slide` (text links) add a bronze dash and underline on hover. Every image using `RevealImage` zooms slowly on hover. Pointer effects only run with a mouse or trackpad; with reduced motion, all of these are off.
+A thin grey line at the top of the window shows scroll progress. CSS classes `hover-list` (lists) and `hover-slide` (text links) add a grey dash and underline on hover. Every image using `RevealImage` zooms slowly on hover. Pointer effects only run with a mouse or trackpad; with reduced motion, all of these are off.
 
 ## Accessibility & motion
 - Semantic landmarks, a skip link, labelled forms with inline errors, a focus-trapped project dialog, and keyboard control (Esc, arrow keys).

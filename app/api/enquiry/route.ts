@@ -34,11 +34,11 @@ function render(e: Enquiry) {
     ["Approx. budget", e.budget || "Not specified"],
   ];
   const text = `New project enquiry — A&N Establishments website\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nRequirements:\n${e.message}\n`;
-  const html = `<div style="font-family:Georgia,serif;color:#171817;max-width:620px">
+  const html = `<div style="font-family:Georgia,serif;color:#171717;max-width:620px">
   <p style="font:11px/1.4 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#7a6142">New project enquiry</p>
   <h1 style="font-weight:400;font-size:26px;margin:4px 0 20px">${esc(e.projectType)} — ${esc(e.location)}</h1>
   <table style="border-collapse:collapse;width:100%;font:14px Arial,sans-serif">${rows
-    .map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e6e1d7;color:#6f6c66;width:160px">${k}</td><td style="padding:8px 0;border-bottom:1px solid #e6e1d7">${esc(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e5e5e4;color:#6b6b6b;width:160px">${k}</td><td style="padding:8px 0;border-bottom:1px solid #e5e5e4">${esc(v)}</td></tr>`)
     .join("")}</table>
   <p style="font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#7a6142;margin-top:24px">Requirements</p>
   <p style="font:15px/1.6 Arial,sans-serif;white-space:pre-wrap">${esc(e.message)}</p></div>`;

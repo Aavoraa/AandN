@@ -2,19 +2,21 @@
 
 /* ─────────────────────────────────────────────────────────────
    A&N ESTABLISHMENTS — DESIGN SYSTEM
-   Monochrome architecture with a single warm accent (bronze).
+   Monochrome: charcoal black, greys and whites. "bronze" is the accent token, now a neutral grey.
    ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-ink: #101110;
-  --color-charcoal: #171817;
-  --color-graphite: #242523;
-  --color-ivory: #f4f1ea;
-  --color-limestone: #e6e1d7;
-  --color-sand: #d9d2c4;
-  --color-bronze: #a88b65;
-  --color-bronze-deep: #7a6142; /* AA on ivory for small text */
-  --color-concrete: #a6a39d;
-  --color-stone: #6f6c66; /* AA secondary text on ivory */
+  --color-ink: #0f0f0f;
+  --color-charcoal: #171717;
+  --color-graphite: #242424;
+  --color-ivory: #f5f5f4;
+  --color-limestone: #e5e5e4;
+  --color-sand: #c4c4c2;
+  --color-paper: #d9d9d7; /* light grey page surface */
+  --color-paper-deep: #cfcfcd; /* alternate grey surface */
+  --color-bronze: #777775;
+  --color-bronze-deep: #4f4f4e; /* AA on ivory for small text */
+  --color-concrete: #a3a3a3;
+  --color-stone: #575757; /* AA secondary text on ivory */
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
@@ -27,6 +29,14 @@
 }
 
 @layer base {
+  /* Photo grade: photos are slightly desaturated to sit with the grey palette.
+     In the base layer, so a utility class on an image can still override it. */
+  :root {
+    --photo-grade: saturate(0.5) contrast(1.02);
+  }
+  img:not([src$=".svg"], .hero-building) {
+    filter: var(--photo-grade);
+  }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -35,7 +45,7 @@
     background: var(--color-ink);
   }
   body {
-    background: var(--color-ivory);
+    background: var(--color-paper);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
     font-weight: 300;
@@ -358,7 +368,7 @@ html.lenis body {
     z-index: 2;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(40% 50% at var(--mx, 50%) var(--my, 50%), rgba(244, 241, 234, 0.22), transparent 70%);
+    background: radial-gradient(40% 50% at var(--mx, 50%) var(--my, 50%), rgba(245, 245, 244, 0.22), transparent 70%);
     transition: opacity 0.6s var(--ease-arch);
   }
   [data-tilt]:hover::after {
@@ -477,12 +487,46 @@ html.lenis body {
   }
 }
 
+/* Hero building: on short desktop screens keep it a little smaller so it clears the buttons */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .hero-building {
+    max-width: min(60%, 95svh);
+  }
+}
+
+/* Hero scroll cue: a bronze tick runs down the line */
+@keyframes hero-scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.hero-scroll-cue {
+  animation: hero-scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 /* Hero wordmark — "Nirvana" in the brand script, light bronze on charcoal */
 .hw-script {
-  background-image: linear-gradient(180deg, #e2cca6 0%, #c3a57a 50%, #a88b65 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, #d4d4d3 50%, #a3a3a3 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   padding: 0 0.12em;
   filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+}
+
+/* Hero headline, second line: silver italic serif, clearly legible on charcoal */
+.hero-accent {
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  background-image: linear-gradient(180deg, #ffffff 0%, #e4e4e2 45%, #b9b9b7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em; /* keeps the italic's last letter inside the clip */
+}
+
+/* Hero building: kept close to its true colours, just a touch less saturated */
+.hero-building {
+  filter: saturate(0.6);
 }

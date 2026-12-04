@@ -1,16 +1,19 @@
 import { images } from "@/content/site";
-import { FadeUp, RevealImage, RevealText, SectionLabel } from "./motion";
+import { BrandTag, FadeUp, RevealImage, RevealText, SectionLabel } from "./motion";
 import { ElevationDrawing, NorthPoint } from "./Blueprint";
 
 const stages = ["Planning", "Design coordination", "Construction", "Execution", "Finishing", "Handover"];
 
 export default function Intro() {
   return (
-    <section id="about" aria-labelledby="about-title" className="grain relative overflow-hidden bg-ivory py-24 text-charcoal md:py-36 lg:py-44">
+    <section id="about" aria-labelledby="about-title" className="grain relative overflow-hidden bg-paper py-24 text-charcoal md:py-36 lg:py-44">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="flex items-start justify-between">
           <SectionLabel no="01">Who we are</SectionLabel>
-          <NorthPoint className="h-9 w-9 text-concrete" />
+          <div className="flex items-center gap-6">
+            <BrandTag className="hidden text-charcoal/70 sm:flex" />
+            <NorthPoint className="h-9 w-9 text-concrete" />
+          </div>
         </div>
 
         {/* Headline with brand-script accent, echoing the identity */}
@@ -56,7 +59,7 @@ export default function Intro() {
               from="top"
               parallax={22}
             />
-            <p className="eyebrow mt-4 text-stone">Structure — Fig. 02</p>
+            <p className="eyebrow mt-4 text-stone">Form — Fig. 02</p>
           </div>
 
           {/* Text + interior */}

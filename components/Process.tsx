@@ -190,7 +190,7 @@ export default function Process() {
 
   return (
     <section id="process" ref={root} aria-labelledby="process-title" className="relative bg-ink text-ivory">
-      <div ref={track} className={reduced ? "" : "h-[560vh] md:h-[620vh]"}>
+      <div ref={track} className={reduced ? "" : "h-[260vh] md:h-[300vh]"}>
         <div className={`${reduced ? "py-24" : "sticky top-0 h-[100svh]"} overflow-hidden`}>
           <div className="blueprint-grid pointer-events-none absolute inset-0 text-ivory opacity-60" aria-hidden />
           <div className="relative mx-auto grid h-full max-w-[1600px] grid-rows-[auto_1fr_auto] gap-4 px-5 pb-6 pt-24 sm:px-8 md:grid-cols-12 md:grid-rows-1 md:gap-10 md:pb-10 md:pt-28 lg:px-12">

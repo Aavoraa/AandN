@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, Check, Loader2, Mail, MessageCircle, Phone } from "lucide-react";
 import { budgetOptions, company, serviceTitle, tel, whatsappHref, type ServiceKey } from "@/content/site";
 import { emptyEnquiry, PROJECT_TYPES, validateEnquiry, type Enquiry as EnquiryData, type EnquiryErrors } from "@/lib/enquiry";
-import { FadeUp, RevealText, SectionLabel } from "./motion";
+import { BrandTag, FadeUp, RevealText, SectionLabel } from "./motion";
 
 type Status = { kind: "idle" } | { kind: "loading" } | { kind: "success" } | { kind: "error"; message: string; fallback?: boolean };
 
@@ -85,9 +85,12 @@ export default function Enquiry() {
       <div className="relative mx-auto grid max-w-[1600px] gap-16 px-5 sm:px-8 md:grid-cols-12 md:gap-8 lg:px-12">
         {/* Left — invitation and direct lines */}
         <div className="md:col-span-5">
-          <SectionLabel no="07" className="text-ivory/60">
-            Project enquiry
-          </SectionLabel>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <SectionLabel no="07" className="text-ivory/60">
+              Project enquiry
+            </SectionLabel>
+            <BrandTag className="text-ivory/70" />
+          </div>
           <h2 id="contact-title" className="mt-10">
             <RevealText as="span" className="display block text-[clamp(2.5rem,4.7vw,5.25rem)]">
               Let&apos;s build something

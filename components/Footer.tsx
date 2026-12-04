@@ -110,6 +110,9 @@ export default function Footer() {
           © {year} {company.name}. All rights reserved.
         </p>
         <p className="eyebrow !text-[10px]">{company.brand}</p>
+        <a href="https://www.freepik.com" target="_blank" rel="noopener noreferrer" className="eyebrow !text-[10px] hover:text-ivory">
+          Some images by Freepik
+        </a>
         <a href="#home" className="eyebrow !text-[10px] hover:text-ivory">
           Back to top ↑
         </a>

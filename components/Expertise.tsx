@@ -24,7 +24,7 @@ function Outline({ children, className = "" }: { children: React.ReactNode; clas
     <span
       aria-hidden
       data-drift="0.18"
-      className={`display pointer-events-none select-none leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,241,234,0.28)] ${className}`}
+      className={`display pointer-events-none select-none leading-none text-transparent [-webkit-text-stroke:1px_rgba(245,245,244,0.28)] ${className}`}
     >
       {children}
     </span>

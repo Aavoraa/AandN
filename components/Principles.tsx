@@ -23,7 +23,7 @@ export default function Principles() {
   }, []);
 
   return (
-    <section id="why" aria-labelledby="why-title" className="grain relative bg-ivory py-24 text-charcoal md:py-36">
+    <section id="why" aria-labelledby="why-title" className="grain relative bg-paper py-24 text-charcoal md:py-36">
       <div className="mx-auto grid max-w-[1600px] gap-14 px-5 sm:px-8 md:grid-cols-12 md:gap-8 lg:px-12">
         {/* Sticky visual column */}
         <div className="md:col-span-5">

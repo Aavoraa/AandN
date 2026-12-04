@@ -81,7 +81,8 @@ export const images = {
   aptGolden: { src: u("1717924601473-49aee3a39f19"), alt: "Apartment balconies with plants in warm golden evening light" },
   aptSandstone: { src: u("1664813954641-1ffcb7b55fd1"), alt: "Sandstone apartment building with a curved corner and balconies" },
   aptMinimal: { src: u("1512845296467-183ccf124347"), alt: "Minimal white apartment facade with recessed balconies" },
-  aptAvenue: { src: u("1782297247938-bfc51277b82f"), alt: "New residential apartment block with a tree-lined paved drive" },
+  // sharpened locally from the 2560 px Unsplash original (photo-1782297247938-bfc51277b82f), upscaled to 3840 px
+  aptAvenue: { src: "/fly/avenue.webp", alt: "New residential apartment block with a tree-lined paved drive" },
   aptStacked: { src: u("1551361415-69c87624334f"), alt: "New white apartment building with stacked glass balconies" },
   aptBronze: { src: u("1792699941747-6b931c3afc85"), alt: "New bronze-clad apartment tower with a landscaped entrance" },
   aptBeigeTower: { src: u("1647025980693-04e6b24a6d78"), alt: "New beige apartment tower with deep balconies against a blue sky" },
@@ -105,15 +106,16 @@ export const images = {
   commFrame: { src: u("1543892607-04657ef3a279"), alt: "Contemporary commercial building facade" },
   commCurtain: { src: u("1621831337128-35676ca30868"), alt: "Curved glass curtain wall of an office building" },
 
-  buildFrame: { src: u("1641698680673-edab78703c0b"), alt: "Reinforced concrete frame of a building under construction" },
-  buildSlabs: { src: u("1636743297365-03d6981bfe44"), alt: "Concrete floor slabs of a multi-storey structure" },
-  buildScaffold: { src: u("1664662566501-73a7e41d8c19"), alt: "Building under construction with scaffolding" },
+  // AI-generated architecture renders from Freepik (free licence, credited in the footer)
+  buildFrame: { src: "/freepik/concrete-steps.webp", alt: "Concrete building with broad stone steps at dusk" },
+  buildSlabs: { src: "/freepik/concrete-courtyard.webp", alt: "Concrete courtyard with colonnades and a reflecting pool" },
+  buildScaffold: { src: "/freepik/concrete-dusk.webp", alt: "Symmetrical concrete towers framing a sunset sky" },
 
-  detailSteps: { src: u("1579724175242-0204ecac28cb"), alt: "Concrete steps with soft shadows" },
-  detailLight: { src: u("1759300632008-a752203c16cf"), alt: "Light falling through angular concrete walls" },
-  detailCurve: { src: u("1565768502473-c5dc73b7eb33"), alt: "Curved concrete structure in black and white" },
+  detailSteps: { src: "/freepik/concrete-stairs.webp", alt: "Broad concrete stair rising to a layered building" },
+  detailLight: { src: "/freepik/concrete-light.webp", alt: "Sunlight falling between two concrete towers onto a wide stair" },
+  detailCurve: { src: "/freepik/concrete-reflection.webp", alt: "Stepped concrete building reflected in a long pool" },
   detailCorridor: { src: u("1620902740358-c07fe4916812"), alt: "Concrete stair and corridor in monochrome" },
-  detailShadow: { src: u("1563891925196-a3e34f6d869c"), alt: "Shadows cast by concrete fins" },
+  detailShadow: { src: "/freepik/concrete-shadow.webp", alt: "Angular concrete forms with the sun breaking through" },
   detailMarble: { src: u("1551554781-c46200ea959d"), alt: "Polished white marble with grey veining" },
   detailStone: { src: u("1603369425250-b276f2006ec0"), alt: "Textured light grey stone surface" },
 
@@ -124,13 +126,15 @@ export const images = {
 
 // ── Hero ─────────────────────────────────────────────────────
 export const hero = {
-  statement:
-    "We transform architectural visions into enduring spaces through thoughtful planning, quality construction and complete project execution.",
+  /** Two-line headline: the first line in ivory, the second in bronze. */
+  headline: ["Crafted with care,", "built to endure."],
+  /** The sub-quote under the headline. */
+  quote: "From the first drawing to the final handover, we plan, build and deliver spaces made for life.",
   primaryCta: { label: "Discuss your project", href: "#contact" },
   secondaryCta: { label: "Explore our work", href: "#projects" },
   /**
    * Cut-out building (transparent WebP/PNG). The hero shows the whole image,
-   * scaled to fit between the wordmark and the text. Use a new file name when
+   * scaled to fit below the headline and between the side columns. Use a new file name when
    * you replace it: Next.js caches optimised images by URL.
    */
   building: { src: "/hero/campus.webp", alt: "Contemporary residential and commercial towers with glazed facades and landscaped terraces" },

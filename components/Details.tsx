@@ -8,11 +8,11 @@ import { SectionLabel } from "./motion";
 
 const plates = [
   { img: images.commFrame, label: "Facades", note: "Proportion, rhythm and the play of light across a building's face.", size: "w-[78vw] md:w-[34vw] aspect-[3/4]", y: "md:mt-0" },
-  { img: images.buildSlabs, label: "Structure", note: "The frame beneath every finish — columns, slabs and the discipline of alignment.", size: "w-[70vw] md:w-[24vw] aspect-[4/5]", y: "md:mt-[18vh]" },
+  { img: images.buildSlabs, label: "Form", note: "Columns, colonnades and the quiet discipline of alignment.", size: "w-[70vw] md:w-[24vw] aspect-[4/5]", y: "md:mt-[18vh]" },
   { img: images.interiorKitchen, label: "Interiors", note: "Spaces planned around how they will be lived in.", size: "w-[86vw] md:w-[42vw] aspect-[16/11]", y: "md:mt-[6vh]" },
   { img: images.detailMarble, label: "Material finishes", note: "Stone, timber, glass and metal — selected and detailed with care.", size: "w-[66vw] md:w-[22vw] aspect-[3/4]", y: "md:mt-[26vh]" },
-  { img: images.buildScaffold, label: "Construction", note: "Workmanship on site, coordinated day by day.", size: "w-[80vw] md:w-[30vw] aspect-[4/5]", y: "md:mt-[2vh]" },
-  { img: images.detailCurve, label: "Texture", note: "Surfaces that age gracefully and reward a closer look.", size: "w-[72vw] md:w-[26vw] aspect-[3/4]", y: "md:mt-[16vh]" },
+  { img: images.buildScaffold, label: "Presence", note: "Massing and proportion that hold their own against the sky.", size: "w-[80vw] md:w-[30vw] aspect-[4/5]", y: "md:mt-[2vh]" },
+  { img: images.detailCurve, label: "Balance", note: "Symmetry, stillness and light, held in quiet proportion.", size: "w-[72vw] md:w-[26vw] aspect-[3/4]", y: "md:mt-[16vh]" },
 ];
 
 export default function Details() {
@@ -60,7 +60,7 @@ export default function Details() {
       {/* Ghost word */}
       <p
         aria-hidden
-        className="dt-word display pointer-events-none absolute bottom-[-0.12em] left-0 whitespace-nowrap text-[28vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,241,234,0.08)] lg:text-[22vw]"
+        className="dt-word display pointer-events-none absolute bottom-[-0.12em] left-0 whitespace-nowrap text-[28vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(245,245,244,0.08)] lg:text-[22vw]"
       >
         Craft · Detail · Material
       </p>
