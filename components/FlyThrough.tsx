@@ -140,8 +140,8 @@ export default function FlyThrough() {
 
         {/* Copy */}
         <div className="ft-t1 pointer-events-none absolute inset-x-0 top-[9vh] z-[6] px-6 text-center text-charcoal sm:top-[7vh]">
-          <p className="eyebrow text-bronze-deep">Between vision and reality</p>
-          <p className="script mt-1 text-[clamp(3rem,6.5vw,6.5rem)] leading-[1] text-bronze-deep">craftsmanship</p>
+          <p className="eyebrow text-accent-deep">Between vision and reality</p>
+          <p className="script mt-1 text-[clamp(3rem,6.5vw,6.5rem)] leading-[1] text-mute-deep">craftsmanship</p>
         </div>
         <div className="ft-t2 invisible pointer-events-none absolute inset-x-0 bottom-[12vh] z-[6] px-6 text-center text-ivory">
           <p className="eyebrow text-ivory/90">Step inside</p>

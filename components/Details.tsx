@@ -76,7 +76,7 @@ export default function Details() {
           </SectionLabel>
           <h2 id="details-title" className="display display-lg mt-8">
             Details make <br />
-            <span className="script text-[1.15em] normal-case text-bronze">the difference.</span>
+            <span className="script text-[1.15em] normal-case text-mute">the difference.</span>
           </h2>
           <p className="lede mt-8 max-w-sm text-ivory/70">
             A building is remembered for its whole, but it is made in its details. These are the things we pay attention to.
@@ -96,7 +96,7 @@ export default function Details() {
               </div>
             </div>
             <figcaption className="mt-4 flex max-w-[22rem] gap-4">
-              <span className="eyebrow pt-1 tabular-nums text-bronze transition-transform duration-700 ease-[var(--ease-arch)] group-hover:translate-x-1">{String(i + 1).padStart(2, "0")}</span>
+              <span className="eyebrow pt-1 tabular-nums text-accent transition-transform duration-700 ease-[var(--ease-arch)] group-hover:translate-x-1">{String(i + 1).padStart(2, "0")}</span>
               <span>
                 <span className="block font-serif text-xl font-light uppercase tracking-wide">{p.label}</span>
                 <span className="mt-1 block text-sm leading-relaxed text-ivory/55">{p.note}</span>

@@ -123,7 +123,7 @@ export default function Nav() {
           ))}
           <span
             aria-hidden
-            className="absolute -bottom-1 h-px bg-bronze transition-all duration-700 ease-[var(--ease-arch)]"
+            className="absolute -bottom-1 h-px bg-accent transition-all duration-700 ease-[var(--ease-arch)]"
             style={{ left: indicator.left, width: indicator.width, opacity: indicator.visible ? 1 : 0 }}
           />
         </ul>
@@ -177,7 +177,7 @@ export default function Nav() {
                   onClick={() => setOpen(false)}
                   className="m-link group flex items-baseline gap-5 py-1 font-serif text-[clamp(2.4rem,9vw,4.5rem)] font-light uppercase leading-[1.05]"
                 >
-                  <span className="eyebrow w-6 text-bronze">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="eyebrow w-6 text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span className="transition-transform duration-700 ease-[var(--ease-arch)] group-hover:translate-x-3">{n.label}</span>
                 </a>
               </li>

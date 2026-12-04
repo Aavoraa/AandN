@@ -25,7 +25,7 @@ export default function Intro() {
             Shaping
           </RevealText>
           <span
-            className="script pointer-events-none absolute -bottom-[0.7em] left-[20%] block text-[clamp(3.6rem,10vw,10.5rem)] text-bronze sm:-bottom-[0.32em] sm:left-[36%] md:left-[44%] lg:left-[40%]"
+            className="script pointer-events-none absolute -bottom-[0.7em] left-[20%] block text-[clamp(3.6rem,10vw,10.5rem)] text-mute sm:-bottom-[0.32em] sm:left-[36%] md:left-[44%] lg:left-[40%]"
             aria-hidden
           >
             possibilities
@@ -77,7 +77,7 @@ export default function Intro() {
                 {stages.map((s, i) => (
                   <li key={s} className="flex items-center gap-3">
                     {s}
-                    {i < stages.length - 1 && <span className="h-px w-4 bg-bronze" aria-hidden />}
+                    {i < stages.length - 1 && <span className="h-px w-4 bg-accent" aria-hidden />}
                   </li>
                 ))}
               </FadeUp>

@@ -93,9 +93,9 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
       {/* Top bar */}
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ivory/10 bg-ink/85 px-5 py-4 backdrop-blur-md sm:px-8 lg:px-12">
         <p className="eyebrow text-ivory/60">
-          {serviceTitle(p.category)} <span className="mx-2 text-bronze">/</span> {p.status}
+          {serviceTitle(p.category)} <span className="mx-2 text-accent">/</span> {p.status}
         </p>
-        <button ref={closeBtn} type="button" onClick={onClose} className="eyebrow flex items-center gap-3 py-2 hover:text-bronze" aria-label="Close project">
+        <button ref={closeBtn} type="button" onClick={onClose} className="eyebrow flex items-center gap-3 py-2 hover:text-accent" aria-label="Close project">
           Close <X className="h-4 w-4" strokeWidth={1.25} aria-hidden />
         </button>
       </div>
@@ -149,7 +149,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
       {/* Body */}
       <div className="mx-auto grid max-w-[1600px] gap-14 px-5 py-14 sm:px-8 md:grid-cols-12 md:py-20 lg:px-12">
         <div className="md:col-span-7">
-          <p className="pm-in eyebrow text-bronze">Project overview</p>
+          <p className="pm-in eyebrow text-accent">Project overview</p>
           <p className="pm-in mt-6 font-serif text-[clamp(1.4rem,2.2vw,2rem)] font-light leading-snug text-ivory/90">{p.overview}</p>
 
           <div className="pm-in mt-12 grid grid-cols-3 gap-3 md:gap-4">
@@ -158,7 +158,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                 key={g.src}
                 type="button"
                 onClick={() => setSlide(i)}
-                className={`relative aspect-[4/3] overflow-hidden transition-opacity ${i === slide ? "opacity-100 outline outline-1 outline-offset-4 outline-bronze" : "opacity-55 hover:opacity-100"}`}
+                className={`relative aspect-[4/3] overflow-hidden transition-opacity ${i === slide ? "opacity-100 outline outline-1 outline-offset-4 outline-accent" : "opacity-55 hover:opacity-100"}`}
                 aria-label={`Show image ${i + 1}: ${g.alt}`}
               >
                 <Image src={g.src} alt="" fill sizes="30vw" className="object-cover" />
@@ -169,14 +169,14 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
 
         <aside className="md:col-span-4 md:col-start-9">
           <div className="pm-in">
-            <p className="eyebrow text-bronze">Location</p>
+            <p className="eyebrow text-accent">Location</p>
             <p className="mt-3 flex items-start gap-2 text-ivory/85">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-bronze" strokeWidth={1.25} aria-hidden />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.25} aria-hidden />
               {p.location}
             </p>
           </div>
           <div className="pm-in mt-10">
-            <p className="eyebrow text-bronze">Specifications</p>
+            <p className="eyebrow text-accent">Specifications</p>
             <dl className="mt-3 divide-y divide-ivory/10 border-y border-ivory/10">
               {p.specs.map((s) => (
                 <div key={s.label} className="flex justify-between gap-6 py-3 text-sm">
@@ -187,11 +187,11 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
             </dl>
           </div>
           <div className="pm-in mt-10">
-            <p className="eyebrow text-bronze">Scope of work</p>
+            <p className="eyebrow text-accent">Scope of work</p>
             <ul className="mt-3 space-y-2 text-sm text-ivory/85">
               {p.scope.map((s) => (
                 <li key={s} className="flex gap-3">
-                  <span className="mt-[0.6em] h-px w-3 shrink-0 bg-bronze" aria-hidden />
+                  <span className="mt-[0.6em] h-px w-3 shrink-0 bg-accent" aria-hidden />
                   {s}
                 </li>
               ))}

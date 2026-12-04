@@ -33,7 +33,7 @@ export default function Principles() {
               <RevealText as="span" className="display display-md block">
                 Built on trust.
               </RevealText>
-              <RevealText as="span" className="display display-md block text-bronze-deep" delay={0.08}>
+              <RevealText as="span" className="display display-md block text-mute-deep" delay={0.08}>
                 Defined by execution.
               </RevealText>
             </h2>
@@ -68,12 +68,12 @@ export default function Principles() {
             >
               <span
                 aria-hidden
-                className={`absolute left-0 top-0 h-px bg-bronze transition-[width] duration-1000 ease-[var(--ease-arch)] ${i === active ? "w-full" : "w-0"}`}
+                className={`absolute left-0 top-0 h-px bg-accent transition-[width] duration-1000 ease-[var(--ease-arch)] ${i === active ? "w-full" : "w-0"}`}
               />
               <FadeUp className="grid grid-cols-[3.5rem_1fr] gap-x-4 sm:grid-cols-[5rem_1fr]">
                 <span
                   className={`font-serif text-[2.6rem] font-light leading-none tabular-nums transition-colors duration-700 sm:text-[3.4rem] ${
-                    i === active ? "text-bronze-deep" : "text-charcoal/25"
+                    i === active ? "text-accent-deep" : "text-charcoal/25"
                   }`}
                 >
                   {String(i + 1).padStart(2, "0")}

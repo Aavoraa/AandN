@@ -126,7 +126,7 @@ export const images = {
 
 // ── Hero ─────────────────────────────────────────────────────
 export const hero = {
-  /** Two-line headline: the first line in ivory, the second in bronze. */
+  /** Two-line headline: the first line in ivory, the second in silver italic (see .hero-accent). */
   headline: ["Crafted with care,", "built to endure."],
   /** The sub-quote under the headline. */
   quote: "From the first drawing to the final handover, we plan, build and deliver spaces made for life.",

@@ -95,7 +95,7 @@ export default function Enquiry() {
             <RevealText as="span" className="display block text-[clamp(2.5rem,4.7vw,5.25rem)]">
               Let&apos;s build something
             </RevealText>
-            <RevealText as="span" className="display block text-[clamp(2.5rem,4.7vw,5.25rem)] text-bronze" delay={0.08}>
+            <RevealText as="span" className="display block text-[clamp(2.5rem,4.7vw,5.25rem)] text-mute" delay={0.08}>
               meaningful.
             </RevealText>
           </h2>
@@ -113,13 +113,13 @@ export default function Enquiry() {
               <div key={d.name}>
                 <p className="eyebrow text-ivory/45">{d.role}</p>
                 <p className="mt-2 font-serif text-xl font-light uppercase tracking-wide">{d.name}</p>
-                <a href={tel(d.phone)} className="mt-2 inline-flex items-center gap-2 text-ivory/80 hover:text-bronze">
+                <a href={tel(d.phone)} className="mt-2 inline-flex items-center gap-2 text-ivory/80 hover:text-accent">
                   <Phone className="h-3.5 w-3.5" strokeWidth={1.25} aria-hidden />
                   {d.phone}
                 </a>
               </div>
             ))}
-            <a href={`mailto:${company.email}`} className="flex items-center gap-2 break-all text-ivory/80 hover:text-bronze sm:col-span-2">
+            <a href={`mailto:${company.email}`} className="flex items-center gap-2 break-all text-ivory/80 hover:text-accent sm:col-span-2">
               <Mail className="h-3.5 w-3.5 shrink-0" strokeWidth={1.25} aria-hidden />
               {company.email}
             </a>
@@ -133,7 +133,7 @@ export default function Enquiry() {
         <div className="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">
           {status.kind === "success" ? (
             <div className="flex min-h-[520px] flex-col justify-center border border-ivory/15 p-8 md:p-14" role="status" aria-live="polite">
-              <span className="flex h-14 w-14 items-center justify-center border border-bronze text-bronze">
+              <span className="flex h-14 w-14 items-center justify-center border border-accent text-accent">
                 <Check className="h-6 w-6" strokeWidth={1.25} aria-hidden />
               </span>
               <h3 className="display display-md mt-8">Thank you.</h3>
@@ -146,7 +146,7 @@ export default function Enquiry() {
             </div>
           ) : (
             <form ref={formRef} onSubmit={submit} noValidate className="border border-ivory/12 bg-charcoal/40 p-6 backdrop-blur-sm sm:p-10 md:p-12" aria-describedby="form-note">
-              <p className="eyebrow text-bronze">Tell us about your project</p>
+              <p className="eyebrow text-accent">Tell us about your project</p>
               <p id="form-note" className="mt-2 text-xs text-ivory/45">
                 Fields marked * are required.
               </p>

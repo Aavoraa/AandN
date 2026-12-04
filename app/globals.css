@@ -2,7 +2,9 @@
 
 /* ─────────────────────────────────────────────────────────────
    A&N ESTABLISHMENTS — DESIGN SYSTEM
-   Monochrome: charcoal black, greys and whites. "bronze" is the accent token, now a neutral grey.
+   Monochrome only: charcoal black, greys and whites. "accent" is the grey for small
+   details (labels, numbers, rules, hover lines); "mute" is the grey for large headline
+   accents. Set accent to a colour here to bring a third colour back.
    ───────────────────────────────────────────────────────────── */
 @theme {
   --color-ink: #0f0f0f;
@@ -13,8 +15,10 @@
   --color-sand: #c4c4c2;
   --color-paper: #d9d9d7; /* light grey page surface */
   --color-paper-deep: #cfcfcd; /* alternate grey surface */
-  --color-bronze: #777775;
-  --color-bronze-deep: #4f4f4e; /* AA on ivory for small text */
+  --color-accent: #777775; /* grey for small details */
+  --color-accent-deep: #4f4f4e; /* darker grey for small text on the light grey sections (AA) */
+  --color-mute: #777775; /* grey for large headline accents on dark */
+  --color-mute-deep: #4f4f4e; /* grey for large headline accents on light grey */
   --color-concrete: #a3a3a3;
   --color-stone: #575757; /* AA secondary text on ivory */
 
@@ -52,11 +56,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-bronze);
+    background: var(--color-accent);
     color: var(--color-ivory);
   }
   :focus-visible {
-    outline: 1px solid var(--color-bronze);
+    outline: 1px solid var(--color-accent);
     outline-offset: 4px;
   }
   img {
@@ -193,7 +197,7 @@ html.lenis body {
     color: var(--color-ink);
   }
   .btn-light::before {
-    background: var(--color-bronze);
+    background: var(--color-accent);
   }
   .btn-light:hover {
     color: var(--color-ink);
@@ -213,7 +217,7 @@ html.lenis body {
     color: var(--color-ivory);
   }
   .btn-dark::before {
-    background: var(--color-bronze);
+    background: var(--color-accent);
   }
 
   /* Blueprint grid backdrop */
@@ -273,7 +277,7 @@ html.lenis body {
   }
   .field-input:focus {
     outline: none;
-    border-bottom-color: var(--color-bronze);
+    border-bottom-color: var(--color-accent);
   }
   .field-input[aria-invalid="true"] {
     border-bottom-color: #d58b74;
@@ -295,7 +299,7 @@ html.lenis body {
   textarea.field-input:not(:placeholder-shown) + .field-label,
   .field-input[data-filled="true"] + .field-label {
     transform: translateY(-1.35rem) scale(0.72);
-    color: var(--color-bronze);
+    color: var(--color-accent);
     letter-spacing: 0.08em;
   }
   select.field-input option {
@@ -313,7 +317,7 @@ html.lenis body {
     transform: translate(4px, 0);
   }
 
-  /* Lists: a bronze dash slides in and the item steps forward */
+  /* Lists: an accent dash slides in and the item steps forward */
   .hover-list > li {
     position: relative;
     width: fit-content;
@@ -328,7 +332,7 @@ html.lenis body {
     top: 50%;
     height: 1px;
     width: 0.75rem;
-    background: var(--color-bronze);
+    background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.6s var(--ease-arch);
@@ -403,13 +407,13 @@ html.lenis body {
   width: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
-  background: var(--color-bronze);
+  background: var(--color-accent);
 }
 .cursor-ring {
   width: 38px;
   height: 38px;
   margin: -19px 0 0 -19px;
-  border: 1px solid color-mix(in oklab, var(--color-bronze) 70%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 70%, transparent);
   transition:
     width 0.45s var(--ease-arch),
     height 0.45s var(--ease-arch),
@@ -494,7 +498,7 @@ html.lenis body {
   }
 }
 
-/* Hero scroll cue: a bronze tick runs down the line */
+/* Hero scroll cue: an accent tick runs down the line */
 @keyframes hero-scroll-cue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
@@ -503,7 +507,7 @@ html.lenis body {
   animation: hero-scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-/* Hero wordmark — "Nirvana" in the brand script, light bronze on charcoal */
+/* Hero wordmark — "Nirvana" in the brand script, silver on charcoal */
 .hw-script {
   background-image: linear-gradient(180deg, #ffffff 0%, #d4d4d3 50%, #a3a3a3 100%);
   -webkit-background-clip: text;

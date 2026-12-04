@@ -232,12 +232,12 @@ export { ScrollTrigger };
 export function BrandTag({ className = "" }: { className?: string }) {
   return (
     <p className={`flex select-none items-center gap-3 ${className}`}>
-      <span className="h-px w-6 bg-bronze sm:w-8" aria-hidden />
+      <span className="h-px w-6 bg-accent sm:w-8" aria-hidden />
       <span className="flex items-baseline gap-2.5">
         <span className="text-[0.62rem] font-light uppercase tracking-[0.5em] [margin-right:-0.5em]">Aesthetic</span>
-        <span className="font-script text-[1.9rem] leading-none text-bronze">Nirvana</span>
+        <span className="font-script text-[1.9rem] leading-none text-accent">Nirvana</span>
       </span>
-      <span className="h-px w-6 bg-bronze sm:w-8" aria-hidden />
+      <span className="h-px w-6 bg-accent sm:w-8" aria-hidden />
     </p>
   );
 }

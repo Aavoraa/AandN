@@ -14,7 +14,7 @@ export default function Footer() {
       {/* Closing statement */}
       <div className="mx-auto max-w-[1600px] border-t border-ivory/10 px-5 pb-16 pt-20 sm:px-8 md:pb-24 md:pt-32 lg:px-12">
         <RevealText as="p" className="display max-w-[18ch] text-[clamp(2.4rem,6.6vw,6.75rem)] text-ivory">
-          Building spaces. <span className="text-bronze">Shaping possibilities.</span>
+          Building spaces. <span className="text-mute">Shaping possibilities.</span>
         </RevealText>
       </div>
 
@@ -35,7 +35,7 @@ export default function Footer() {
             <ul data-stagger className="mt-5 space-y-3 text-sm">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="hover-slide text-ivory/75 hover:text-bronze">
+                  <a href={n.href} className="hover-slide text-ivory/75 hover:text-accent">
                     {n.label}
                   </a>
                 </li>
@@ -47,8 +47,8 @@ export default function Footer() {
             <ol data-stagger className="mt-5 space-y-3 text-sm">
               {services.map((s) => (
                 <li key={s.key}>
-                  <a href="#services" className="hover-slide text-ivory/75 hover:text-bronze">
-                    <span className="mr-2 text-[10px] text-bronze">{s.no}</span>
+                  <a href="#services" className="hover-slide text-ivory/75 hover:text-accent">
+                    <span className="mr-2 text-[10px] text-accent">{s.no}</span>
                     {s.title}
                   </a>
                 </li>
@@ -65,7 +65,7 @@ export default function Footer() {
               <ul className="mt-5 space-y-2 text-sm">
                 {company.directors.map((d) => (
                   <li key={d.name}>
-                    <a href={tel(d.phone)} className="hover-slide text-ivory/80 hover:text-bronze">
+                    <a href={tel(d.phone)} className="hover-slide text-ivory/80 hover:text-accent">
                       {d.phone}
                     </a>
                     <span className="block text-xs text-ivory/40">
@@ -75,7 +75,7 @@ export default function Footer() {
                 ))}
               </ul>
               <p className="eyebrow mt-8 text-ivory/40">Email</p>
-              <a href={`mailto:${company.email}`} className="mt-3 block break-all text-sm text-ivory/80 hover:text-bronze">
+              <a href={`mailto:${company.email}`} className="mt-3 block break-all text-sm text-ivory/80 hover:text-accent">
                 {company.email}
               </a>
             </div>

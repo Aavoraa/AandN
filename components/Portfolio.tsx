@@ -89,13 +89,13 @@ export default function Portfolio() {
                 Spaces that speak
               </RevealText>
               <RevealText as="span" className="display display-lg block" delay={0.08}>
-                <span className="font-serif italic normal-case text-bronze-deep">for</span> themselves.
+                <span className="font-serif italic normal-case text-mute-deep">for</span> themselves.
               </RevealText>
             </h2>
           </div>
           <FadeUp className="flex items-end md:col-span-4">
-            <p className="border-l border-bronze/50 pl-5 text-sm leading-relaxed text-stone">
-              <span className="eyebrow mb-2 block text-bronze-deep">Sample content</span>
+            <p className="border-l border-accent/50 pl-5 text-sm leading-relaxed text-stone">
+              <span className="eyebrow mb-2 block text-accent-deep">Sample content</span>
               The projects below are placeholders that demonstrate how the portfolio will present work. They will be replaced with A&amp;N
               Establishments projects as they are supplied.
             </p>
@@ -117,7 +117,7 @@ export default function Portfolio() {
                 }`}
               >
                 {f.label}
-                <sup className="text-[9px] tracking-normal text-bronze-deep">{String(f.count).padStart(2, "0")}</sup>
+                <sup className="text-[9px] tracking-normal text-accent-deep">{String(f.count).padStart(2, "0")}</sup>
               </button>
             ))}
             <span
@@ -172,7 +172,7 @@ function ProjectCard({ project: p, aspect, onOpen }: { project: Project; aspect:
       </div>
       <div className="mt-5 grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2">
         <p className="eyebrow text-stone">
-          {serviceTitle(p.category)} <span className="mx-2 text-bronze">/</span> {p.status}
+          {serviceTitle(p.category)} <span className="mx-2 text-accent">/</span> {p.status}
         </p>
         <p className="eyebrow text-right text-stone">{p.location.split("—")[0].trim()}</p>
         <h3 className="col-span-2 font-serif text-[clamp(1.6rem,2.4vw,2.4rem)] font-light uppercase leading-tight">

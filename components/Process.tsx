@@ -119,7 +119,7 @@ function ElevationBuild() {
       <g data-s="5" data-fade opacity="0">
         {Array.from({ length: floors - 1 }).map((_, f) =>
           cols.slice(0, -1).map((x, c) => (
-            <rect key={`${f}-${c}`} x={x + 10} y={g - (f + 2) * fh + 10} width="52" height={fh - 18} fill="var(--color-bronze)" opacity={(f + c) % 3 === 0 ? 0.55 : 0.18} />
+            <rect key={`${f}-${c}`} x={x + 10} y={g - (f + 2) * fh + 10} width="52" height={fh - 18} fill="var(--color-accent)" opacity={(f + c) % 3 === 0 ? 0.55 : 0.18} />
           ))
         )}
       </g>
@@ -200,7 +200,7 @@ export default function Process() {
                 Our process
               </SectionLabel>
               <h2 className="display mt-4 text-[2.1rem]">
-                Every great space <span className="text-bronze">has a process.</span>
+                Every great space <span className="text-mute">has a process.</span>
               </h2>
             </div>
 
@@ -208,8 +208,8 @@ export default function Process() {
             <div className="relative min-h-0 md:col-span-7 md:self-center">
               <div className="relative mx-auto aspect-[600/460] max-h-full w-full max-w-[860px] [perspective:1400px]">
                 {/* corner registration */}
-                <span className="absolute -left-2 -top-2 h-4 w-4 border-l border-t border-bronze/70" aria-hidden />
-                <span className="absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-bronze/70" aria-hidden />
+                <span className="absolute -left-2 -top-2 h-4 w-4 border-l border-t border-accent/70" aria-hidden />
+                <span className="absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-accent/70" aria-hidden />
                 <div ref={plan} className="absolute inset-0 text-ivory/80 [transform-origin:50%_100%]">
                   <PlanDrawing />
                 </div>
@@ -237,7 +237,7 @@ export default function Process() {
                 </SectionLabel>
                 <h2 id="process-title" className="display mt-6 text-[clamp(2.2rem,3.4vw,3.75rem)]">
                   Every great space <br />
-                  <span className="text-bronze">has a process.</span>
+                  <span className="text-mute">has a process.</span>
                 </h2>
               </div>
 
@@ -245,11 +245,11 @@ export default function Process() {
               <div className="relative md:hidden" aria-live="polite">
                 <div className="mb-3 flex gap-1.5" aria-hidden>
                   {process.map((_, i) => (
-                    <span key={i} className={`h-px flex-1 transition-colors duration-500 ${i <= active ? "bg-bronze" : "bg-ivory/20"}`} />
+                    <span key={i} className={`h-px flex-1 transition-colors duration-500 ${i <= active ? "bg-accent" : "bg-ivory/20"}`} />
                   ))}
                 </div>
                 <div key={active} className="animate-[fadeUp_.6s_var(--ease-out-soft)]">
-                  <p className="eyebrow text-bronze">Stage {process[active].no}</p>
+                  <p className="eyebrow text-accent">Stage {process[active].no}</p>
                   <h3 className="mt-2 font-serif text-[1.65rem] font-light uppercase leading-tight">{process[active].title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ivory/70">{process[active].text}</p>
                 </div>
@@ -259,7 +259,7 @@ export default function Process() {
               <ol className="relative mt-10 hidden border-l border-ivory/12 md:block">
                 <span
                   aria-hidden
-                  className="absolute -left-px top-0 w-px bg-bronze transition-[height] duration-500"
+                  className="absolute -left-px top-0 w-px bg-accent transition-[height] duration-500"
                   style={{ height: reduced ? "100%" : `${((active + 1) / STAGES) * 100}%` }}
                 />
                 {process.map((s, i) => {
@@ -273,7 +273,7 @@ export default function Process() {
                         className="group block w-full py-3 pl-7 text-left"
                       >
                         <span className="flex items-baseline gap-4">
-                          <span className={`eyebrow tabular-nums transition-colors duration-500 ${on ? "text-bronze" : "text-ivory/35"}`}>{s.no}</span>
+                          <span className={`eyebrow tabular-nums transition-colors duration-500 ${on ? "text-accent" : "text-ivory/35"}`}>{s.no}</span>
                           <span
                             className={`font-serif text-[1.35rem] font-light uppercase leading-tight transition-colors duration-500 lg:text-[1.5rem] ${
                               on ? "text-ivory" : "text-ivory/40 group-hover:text-ivory/70"

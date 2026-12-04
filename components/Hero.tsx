@@ -82,12 +82,12 @@ export default function Hero() {
       {/* ── Copy: stacked on phones; on desktop a headline column left and actions right, either side of the tower ── */}
       <div className="h-content relative z-[2] mx-auto w-full max-w-[1600px] px-5 pt-[112px] sm:px-8 md:pt-[128px] lg:absolute lg:inset-x-0 lg:top-0 lg:flex lg:items-start lg:justify-between lg:px-12 lg:pt-[19svh]">
         <div className="h-fade mx-auto max-w-md text-center sm:max-w-2xl lg:mx-0 lg:max-w-[40rem] lg:text-left">
-          <p className="eyebrow mb-5 flex items-center justify-center gap-3 text-bronze lg:justify-start">
-            <span className="h-px w-8 bg-bronze" aria-hidden />
+          <p className="eyebrow mb-5 flex items-center justify-center gap-3 text-accent lg:justify-start">
+            <span className="h-px w-8 bg-accent" aria-hidden />
             Construction &amp; Building Development
             <span className="hidden items-center gap-2 text-ivory/50 lg:inline-flex">
-              <span className="text-bronze/60">·</span>
-              <MapPin className="h-3 w-3 text-bronze" strokeWidth={1.25} aria-hidden />
+              <span className="text-accent/60">·</span>
+              <MapPin className="h-3 w-3 text-accent" strokeWidth={1.25} aria-hidden />
               {company.address.city}
             </span>
           </p>
@@ -98,7 +98,7 @@ export default function Hero() {
             <span className="block">{hero.headline[0]}</span>
             <span className="hero-accent block">{hero.headline[1]}</span>
           </h1>
-          <blockquote className="mx-auto mt-6 max-w-[25rem] border-bronze/60 font-serif text-[1.05rem] font-light italic leading-snug text-ivory/75 lg:mx-0 lg:mt-6 lg:border-l lg:pl-4 lg:text-[1.1rem]">
+          <blockquote className="mx-auto mt-6 max-w-[25rem] border-accent/60 font-serif text-[1.05rem] font-light italic leading-snug text-ivory/75 lg:mx-0 lg:mt-6 lg:border-l lg:pl-4 lg:text-[1.1rem]">
             “{hero.quote}”
           </blockquote>
           <div className="mt-6 flex flex-col items-stretch gap-3 xs:flex-row xs:justify-center lg:justify-start">
@@ -119,8 +119,8 @@ export default function Hero() {
           <ol className="space-y-3 text-right">
             {services.map((sv) => (
               <li key={sv.key}>
-                <a href="#services" className="group inline-flex items-baseline gap-4 font-serif text-[1.45rem] font-light uppercase leading-none text-ivory/85 transition-colors duration-500 hover:text-bronze">
-                  <span className="font-sans text-[0.62rem] tracking-[0.2em] text-bronze">{sv.no}</span>
+                <a href="#services" className="group inline-flex items-baseline gap-4 font-serif text-[1.45rem] font-light uppercase leading-none text-ivory/85 transition-colors duration-500 hover:text-accent">
+                  <span className="font-sans text-[0.62rem] tracking-[0.2em] text-accent">{sv.no}</span>
                   {sv.title}
                 </a>
               </li>
@@ -152,7 +152,7 @@ export default function Hero() {
         <p className="eyebrow flex items-center gap-4 text-ivory/55">
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-ivory/15" aria-hidden>
-            <span className="hero-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-bronze" />
+            <span className="hero-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-accent" />
           </span>
         </p>
       </div>

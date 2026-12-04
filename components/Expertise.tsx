@@ -93,7 +93,7 @@ export default function Expertise() {
       <article aria-labelledby="svc-apartments" className="relative mt-20 md:mt-32">
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 border-t border-ivory/15 pt-6">
-            <p className="eyebrow text-bronze">
+            <p className="eyebrow text-accent">
               {apt.no} — Primary discipline
             </p>
             <p className="eyebrow hidden text-ivory/50 sm:block">Residential · Multi-storey</p>
@@ -116,7 +116,7 @@ export default function Expertise() {
               <ul data-stagger className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.8rem] uppercase tracking-[0.16em] text-ivory/60">
                 {apt.scope.map((s) => (
                   <li key={s} className="group/li flex gap-2 transition-colors duration-500 hover:text-ivory">
-                    <span className="mt-[0.6em] h-px w-3 shrink-0 bg-bronze transition-[width] duration-500 ease-[var(--ease-arch)] group-hover/li:w-6" aria-hidden />
+                    <span className="mt-[0.6em] h-px w-3 shrink-0 bg-accent transition-[width] duration-500 ease-[var(--ease-arch)] group-hover/li:w-6" aria-hidden />
                     {s}
                   </li>
                 ))}
@@ -144,7 +144,7 @@ export default function Expertise() {
           </div>
           <div className="relative md:col-span-5 md:pl-6 lg:col-span-4 lg:col-start-9 lg:pl-0">
             <Outline className="absolute -top-[8.5rem] right-0 text-[8rem] md:-top-[13rem] md:text-[12rem]">{houses.no}</Outline>
-            <p className="eyebrow text-bronze">{houses.no} — Residential</p>
+            <p className="eyebrow text-accent">{houses.no} — Residential</p>
             <RevealText as="h3" className="display display-md mt-5">
               <span id="svc-houses">{houses.title}</span>
             </RevealText>
@@ -168,7 +168,7 @@ export default function Expertise() {
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="relative order-2 md:order-1 md:col-span-4 md:self-center">
             <Outline className="absolute -top-[8.5rem] left-0 text-[8rem] md:-top-[13rem] md:text-[12rem]">{villas.no}</Outline>
-            <p className="eyebrow text-bronze">{villas.no} — Residential</p>
+            <p className="eyebrow text-accent">{villas.no} — Residential</p>
             <RevealText as="h3" className="display display-md mt-5">
               <span id="svc-villas">{villas.title}</span>
             </RevealText>
@@ -212,7 +212,7 @@ export default function Expertise() {
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-12 lg:max-w-2xl">
-              <p className="eyebrow text-bronze">{commercial.no} — Commercial</p>
+              <p className="eyebrow text-accent">{commercial.no} — Commercial</p>
               <h3 id="svc-commercial" className="display display-md mt-4">
                 {commercial.title}
               </h3>
