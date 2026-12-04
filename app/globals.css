@@ -1,0 +1,488 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   A&N ESTABLISHMENTS — DESIGN SYSTEM
+   Monochrome architecture with a single warm accent (bronze).
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #101110;
+  --color-charcoal: #171817;
+  --color-graphite: #242523;
+  --color-ivory: #f4f1ea;
+  --color-limestone: #e6e1d7;
+  --color-sand: #d9d2c4;
+  --color-bronze: #a88b65;
+  --color-bronze-deep: #7a6142; /* AA on ivory for small text */
+  --color-concrete: #a6a39d;
+  --color-stone: #6f6c66; /* AA secondary text on ivory */
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-script: var(--font-allison), cursive;
+
+  --ease-arch: cubic-bezier(0.65, 0.05, 0, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-ink);
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-bronze);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-bronze);
+    outline-offset: 4px;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  /* Small tracked label: "01 / WHO WE ARE" */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* Editorial serif display */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+  }
+
+  .display-xl {
+    font-size: clamp(2.2rem, 10.4vw, 4rem);
+  }
+  @media (min-width: 640px) {
+    .display-xl {
+      font-size: clamp(2.9rem, 7.6vw, 9rem);
+    }
+  }
+  .display-lg {
+    font-size: clamp(2.3rem, 6.2vw, 6.5rem);
+  }
+  .display-md {
+    font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+  }
+
+  .script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* Hairline rule */
+  .rule {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.18;
+  }
+
+  /* Text link with drawn underline */
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.35rem;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right;
+    transform: scaleX(0.35);
+    transition: transform 0.7s var(--ease-arch);
+  }
+  .link-line:hover::after,
+  .link-line:focus-visible::after {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+
+  /* Primary architectural button */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.6s var(--ease-arch), border-color 0.6s var(--ease-arch);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s var(--ease-arch);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scaleY(1);
+  }
+  .btn-light {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+  .btn-light::before {
+    background: var(--color-bronze);
+  }
+  .btn-light:hover {
+    color: var(--color-ink);
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+  }
+  .btn-ghost::before {
+    background: var(--color-ivory);
+  }
+  .btn-ghost:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ivory);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .btn-dark::before {
+    background: var(--color-bronze);
+  }
+
+  /* Blueprint grid backdrop */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in oklab, currentColor 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, currentColor 4%, transparent) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+  }
+
+  /* Paper grain */
+  .grain::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Brand marks rendered via mask so they inherit currentColor */
+  .brand-mask {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  /* Form fields */
+  .field {
+    position: relative;
+    display: block;
+  }
+  .field-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ivory) 28%, transparent);
+    padding: 1.6rem 0 0.7rem;
+    color: var(--color-ivory);
+    font-size: 1rem;
+    font-weight: 300;
+    border-radius: 0;
+    transition: border-color 0.4s var(--ease-arch);
+    appearance: none;
+  }
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-bronze);
+  }
+  .field-input[aria-invalid="true"] {
+    border-bottom-color: #d58b74;
+  }
+  .field-label {
+    position: absolute;
+    left: 0;
+    top: 1.65rem;
+    font-size: 0.95rem;
+    color: color-mix(in oklab, var(--color-ivory) 62%, transparent);
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+      transform 0.45s var(--ease-arch),
+      color 0.45s var(--ease-arch);
+  }
+  .field-input:focus + .field-label,
+  input.field-input:not(:placeholder-shown) + .field-label,
+  textarea.field-input:not(:placeholder-shown) + .field-label,
+  .field-input[data-filled="true"] + .field-label {
+    transform: translateY(-1.35rem) scale(0.72);
+    color: var(--color-bronze);
+    letter-spacing: 0.08em;
+  }
+  select.field-input option {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  /* ── Hover details ───────────────────────────── */
+  /* Button arrows nudge forward */
+  .btn svg {
+    transition: transform 0.6s var(--ease-arch);
+  }
+  .btn:hover svg,
+  .btn:focus-visible svg {
+    transform: translate(4px, 0);
+  }
+
+  /* Lists: a bronze dash slides in and the item steps forward */
+  .hover-list > li {
+    position: relative;
+    width: fit-content;
+    transition:
+      color 0.5s var(--ease-arch),
+      transform 0.6s var(--ease-arch);
+  }
+  .hover-list > li::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    top: 50%;
+    height: 1px;
+    width: 0.75rem;
+    background: var(--color-bronze);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-arch);
+  }
+  .hover-list > li:hover {
+    color: var(--color-ivory);
+    transform: translateX(1.1rem);
+  }
+  .hover-list > li:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* Footer / text links: slide and underline */
+  .hover-slide {
+    display: inline-block;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+    transition:
+      color 0.5s var(--ease-arch),
+      background-size 0.6s var(--ease-arch),
+      transform 0.6s var(--ease-arch);
+  }
+  .hover-slide:hover,
+  .hover-slide:focus-visible {
+    background-size: 100% 1px;
+    transform: translateX(6px);
+  }
+
+  /* Tilt cards: a soft light follows the pointer */
+  [data-tilt] {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(40% 50% at var(--mx, 50%) var(--my, 50%), rgba(244, 241, 234, 0.22), transparent 70%);
+    transition: opacity 0.6s var(--ease-arch);
+  }
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .clip-full {
+    clip-path: inset(0 0 0 0);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Custom cursor (desktop, fine pointers only) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--color-bronze);
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid color-mix(in oklab, var(--color-bronze) 70%, transparent);
+  transition:
+    width 0.45s var(--ease-arch),
+    height 0.45s var(--ease-arch),
+    margin 0.45s var(--ease-arch),
+    background-color 0.45s var(--ease-arch),
+    opacity 0.3s;
+  display: grid;
+  place-items: center;
+}
+.cursor-ring[data-mode="view"] {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+  border-color: transparent;
+  backdrop-filter: blur(2px);
+}
+.cursor-ring[data-mode="link"] {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+}
+.cursor-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  opacity: 0;
+  transition: opacity 0.3s;
+  padding-left: 0.3em;
+}
+.cursor-ring[data-mode="view"] .cursor-label {
+  opacity: 1;
+}
+
+/* Hero Ken Burns drift */
+@keyframes drift {
+  from {
+    transform: scale(1.14) translate3d(1.5%, 1%, 0);
+  }
+  to {
+    transform: scale(1.02) translate3d(-1%, -1%, 0);
+  }
+}
+@keyframes scrollcue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.animate-scrollcue {
+  animation: scrollcue 2.4s var(--ease-arch) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero wordmark — "Nirvana" in the brand script, light bronze on charcoal */
+.hw-script {
+  background-image: linear-gradient(180deg, #e2cca6 0%, #c3a57a 50%, #a88b65 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.12em;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+}
