@@ -534,3 +534,8 @@ html.lenis body {
 .hero-building {
   filter: saturate(0.6);
 }
+
+/* Brand name in gold: a soft metallic gradient through the logo mask */
+.brand-gold {
+  background-image: linear-gradient(180deg, #f3dc9a 0%, #d8b55e 45%, #b58a3a 100%);
+}

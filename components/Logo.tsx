@@ -28,7 +28,7 @@ export function LogoLockup({ className = "" }: { className?: string }) {
     <span className={`flex items-center gap-3 ${className}`}>
       <LogoMark className="h-8 w-9 md:h-9 md:w-10" />
       <span className="h-8 w-px bg-current opacity-25" aria-hidden />
-      <LogoWordmark className="h-9 w-[7.5rem] md:h-11 md:w-[9.2rem]" />
+      <LogoWordmark className="brand-gold h-10 w-[8.3rem] md:h-[3.1rem] md:w-[10.25rem]" />
       <span className="sr-only">A&N Establishments — Aesthetic Nirvana</span>
     </span>
   );
