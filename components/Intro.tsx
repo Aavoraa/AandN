@@ -11,7 +11,7 @@ export default function Intro() {
         <div className="flex items-start justify-between">
           <SectionLabel no="01">Who we are</SectionLabel>
           <div className="flex items-center gap-6">
-            <BrandTag className="hidden text-charcoal/70 sm:flex" />
+            <BrandTag className="hidden text-charcoal/70 [--tag-gold:var(--color-gold-deep)] sm:flex" />
             <NorthPoint className="h-9 w-9 text-concrete" />
           </div>
         </div>

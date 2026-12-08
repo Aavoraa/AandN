@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1600px] gap-14 border-t border-ivory/10 px-5 py-16 sm:px-8 md:grid-cols-12 md:gap-8 lg:px-12">
         {/* Brand */}
         <div className="md:col-span-4">
-          <LogoFull className="brand-gold h-[7.25rem] w-[13rem]" />
+          <LogoFull className="h-[7.25rem] w-[13rem]" />
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-ivory/60">{company.intro}</p>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-8 text-ivory">
             <MessageCircle className="h-4 w-4" strokeWidth={1.25} aria-hidden /> WhatsApp enquiry

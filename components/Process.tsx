@@ -259,7 +259,7 @@ export default function Process() {
               <ol className="relative mt-10 hidden border-l border-ivory/12 md:block">
                 <span
                   aria-hidden
-                  className="absolute -left-px top-0 w-px bg-accent transition-[height] duration-500"
+                  className="absolute -left-px top-0 w-px bg-gold transition-[height] duration-500"
                   style={{ height: reduced ? "100%" : `${((active + 1) / STAGES) * 100}%` }}
                 />
                 {process.map((s, i) => {

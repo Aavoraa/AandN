@@ -83,7 +83,7 @@ export default function Hero() {
       <div className="h-content relative z-[2] mx-auto w-full max-w-[1600px] px-5 pt-[112px] sm:px-8 md:pt-[128px] lg:absolute lg:inset-x-0 lg:top-0 lg:flex lg:items-start lg:justify-between lg:px-12 lg:pt-[19svh]">
         <div className="h-fade mx-auto max-w-md text-center sm:max-w-2xl lg:mx-0 lg:max-w-[40rem] lg:text-left">
           <p className="eyebrow mb-5 flex items-center justify-center gap-3 text-accent lg:justify-start">
-            <span className="h-px w-8 bg-accent" aria-hidden />
+            <span className="h-px w-8 bg-gold" aria-hidden />
             Construction &amp; Building Development
             <span className="hidden items-center gap-2 text-ivory/50 lg:inline-flex">
               <span className="text-accent/60">·</span>
@@ -152,7 +152,7 @@ export default function Hero() {
         <p className="eyebrow flex items-center gap-4 text-ivory/55">
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-ivory/15" aria-hidden>
-            <span className="hero-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-accent" />
+            <span className="hero-scroll-cue absolute inset-x-0 top-0 h-1/2 bg-gold" />
           </span>
         </p>
       </div>

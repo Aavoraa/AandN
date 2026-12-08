@@ -123,7 +123,7 @@ export default function Nav() {
           ))}
           <span
             aria-hidden
-            className="absolute -bottom-1 h-px bg-accent transition-all duration-700 ease-[var(--ease-arch)]"
+            className="absolute -bottom-1 h-px bg-gold transition-all duration-700 ease-[var(--ease-arch)]"
             style={{ left: indicator.left, width: indicator.width, opacity: indicator.visible ? 1 : 0 }}
           />
         </ul>
