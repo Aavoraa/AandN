@@ -4,62 +4,102 @@ import { useRef } from "react";
 import { useDrawOnScroll } from "./motion";
 
 /**
- * Elevation drawing of a multi-storey residential building with dimension
- * lines — drawn stroke-by-stroke as it enters the viewport.
+ * Elevation of a slim contemporary apartment tower, in the spirit of the
+ * exterior photo beside it: staggered cantilevered balconies with glass
+ * railings and planters, a band of vertical fins, a rooftop pergola and a
+ * double-height glass lobby. Drawn stroke-by-stroke as it enters the viewport.
  */
 export function ElevationDrawing({ className = "" }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
   useDrawOnScroll(ref, { scrub: 1, start: "top 85%", end: "center 45%" });
 
-  const floors = 8;
-  const fh = 34;
-  const x0 = 70;
-  const w = 220;
   const ground = 360;
-  const top = ground - floors * fh;
+  const podium = 46; // double-height lobby
+  const floors = 9;
+  const fh = 26;
+  const L = 140; // tower left edge
+  const R = 280; // tower right edge
+  const base = ground - podium; // top of podium
+  const top = base - floors * fh; // roof level
+  const finX = [196, 204, 212, 220, 228]; // vertical fin band
+  const levels = Array.from({ length: floors }, (_, i) => base - (i + 1) * fh); // each floor's slab (top)
 
   return (
-    <svg ref={ref} viewBox="0 0 400 420" fill="none" stroke="currentColor" strokeWidth="0.8" className={className} aria-hidden>
-      {/* ground line */}
-      <line data-draw x1="10" y1={ground} x2="390" y2={ground} strokeWidth="1.1" />
-      <line data-draw x1="10" y1={ground + 4} x2="390" y2={ground + 4} strokeDasharray="2 4" opacity="0.5" />
-      {/* main volume */}
-      <path data-draw d={`M${x0} ${ground} V${top} H${x0 + w} V${ground}`} strokeWidth="1.1" />
-      {/* parapet & roof */}
-      <path data-draw d={`M${x0 - 8} ${top} H${x0 + w + 8} M${x0 + 40} ${top} V${top - 22} H${x0 + 120} V${top}`} />
-      {/* floor slabs with balcony projection */}
-      {Array.from({ length: floors - 1 }).map((_, i) => {
-        const y = ground - (i + 1) * fh;
-        return <path key={i} data-draw d={`M${x0} ${y} H${x0 + w} M${x0 + w} ${y} H${x0 + w + 18} V${y - 12}`} opacity="0.85" />;
+    <svg ref={ref} viewBox="0 0 400 392" fill="none" stroke="currentColor" strokeWidth="0.8" className={className} aria-hidden>
+      {/* ground */}
+      <line data-draw x1="20" y1={ground} x2="385" y2={ground} strokeWidth="1.1" />
+      <line data-draw x1="20" y1={ground + 4} x2="385" y2={ground + 4} strokeDasharray="2 4" opacity="0.5" />
+
+      {/* tower volume */}
+      <path data-draw d={`M${L} ${base} V${top} H${R} V${base}`} strokeWidth="1.1" />
+
+      {/* floor slabs, with balconies cantilevered alternately left and right */}
+      {levels.map((y, i) => {
+        const left = i % 2 === 0;
+        const bx = left ? L - 26 : R + 26; // balcony outer edge
+        return (
+          <g key={i}>
+            <path data-draw d={`M${L} ${y} H${R}`} opacity="0.55" />
+            {/* balcony slab */}
+            <path data-draw d={left ? `M${L} ${y + fh} H${bx} V${y + fh - 2.5} H${L}` : `M${R} ${y + fh} H${bx} V${y + fh - 2.5} H${R}`} strokeWidth="1" />
+            {/* glass railing */}
+            <path data-draw d={left ? `M${bx} ${y + fh - 2.5} V${y + fh - 11} H${L}` : `M${bx} ${y + fh - 2.5} V${y + fh - 11} H${R}`} opacity="0.7" />
+            {/* planter shrub on the balcony edge */}
+            <path
+              data-draw
+              d={
+                left
+                  ? `M${bx + 2} ${y + fh - 11} q3 -7 7 -2 q3 -6 7 0 q2 -4 5 1`
+                  : `M${bx - 23} ${y + fh - 11} q3 -7 7 -2 q3 -6 7 0 q2 -4 5 1`
+              }
+              opacity="0.6"
+            />
+          </g>
+        );
       })}
-      {/* windows */}
-      {Array.from({ length: floors - 1 }).map((_, f) =>
-        [0, 1, 2, 3].map((c) => {
-          const y = ground - (f + 1) * fh + 8;
-          const x = x0 + 16 + c * 50;
-          return <rect key={`${f}-${c}`} data-draw x={x} y={y} width="30" height="20" opacity="0.6" />;
-        })
-      )}
-      {/* entrance */}
-      <path data-draw d={`M${x0 + 90} ${ground} V${ground - 26} H${x0 + 130} V${ground}`} />
-      {/* vertical dimension */}
-      <path data-draw d={`M${x0 - 34} ${ground} V${top} M${x0 - 40} ${ground} H${x0 - 28} M${x0 - 40} ${top} H${x0 - 28}`} opacity="0.7" />
-      {/* horizontal dimension */}
-      <path data-draw d={`M${x0} ${ground + 26} H${x0 + w} M${x0} ${ground + 20} V${ground + 32} M${x0 + w} ${ground + 20} V${ground + 32}`} opacity="0.7" />
-      {/* grid axes */}
-      {[0, 1, 2, 3, 4].map((i) => (
-        <line key={i} data-draw x1={x0 + i * (w / 4)} y1={top - 40} x2={x0 + i * (w / 4)} y2={top - 10} strokeDasharray="3 3" opacity="0.5" />
+
+      {/* floor-to-ceiling glazing either side of the fins */}
+      {levels.map((y, i) => (
+        <g key={`w${i}`} opacity="0.45">
+          <rect data-draw x={L + 10} y={y + 3} width="18" height={fh - 5} />
+          <rect data-draw x={L + 32} y={y + 3} width="18" height={fh - 5} />
+          <rect data-draw x={R - 50} y={y + 3} width="18" height={fh - 5} />
+          <rect data-draw x={R - 28} y={y + 3} width="18" height={fh - 5} />
+        </g>
       ))}
+
+      {/* vertical fins running the full height */}
+      {finX.map((x) => (
+        <line key={x} data-draw x1={x} y1={top} x2={x} y2={base} opacity="0.6" />
+      ))}
+
+      {/* roof: parapet and pergola with slats */}
+      <path data-draw d={`M${L - 6} ${top} H${R + 6}`} strokeWidth="1.1" />
+      <path data-draw d={`M${L + 14} ${top} V${top - 18} M${R - 14} ${top} V${top - 18} M${L + 6} ${top - 18} H${R - 6}`} />
+      {Array.from({ length: 9 }).map((_, i) => (
+        <line key={i} data-draw x1={L + 20 + i * 12.5} y1={top - 18} x2={L + 20 + i * 12.5} y2={top - 13} opacity="0.6" />
+      ))}
+
+      {/* podium: double-height glass lobby with canopy */}
+      <path data-draw d={`M${L - 10} ${ground} V${base} H${R + 10} V${ground}`} strokeWidth="1.1" />
+      {Array.from({ length: 7 }).map((_, i) => (
+        <line key={i} data-draw x1={L + 6 + i * 23} y1={base + 6} x2={L + 6 + i * 23} y2={ground} opacity="0.5" />
+      ))}
+      <path data-draw d={`M${L - 10} ${base + 20} H${R + 10}`} opacity="0.45" />
+      <path data-draw d={`M${L - 34} ${base + 14} H${L + 70}`} strokeWidth="1.1" />
+
+      {/* tree */}
+      <path data-draw d={`M340 ${ground} V${ground - 35}`} opacity="0.6" />
+      <path data-draw d={`M316 ${ground - 46} q-4 -20 14 -24 q6 -16 22 -8 q18 -2 16 16 q8 12 -6 20 q-4 12 -20 8 q-14 6 -22 -4 q-10 0 -4 -8 Z`} opacity="0.5" />
+
+      {/* vertical dimension */}
+      <path data-draw d={`M${L - 64} ${base} V${top} M${L - 70} ${base} H${L - 58} M${L - 70} ${top} H${L - 58}`} opacity="0.6" />
+
       <g fill="currentColor" stroke="none" fontSize="8" letterSpacing="1.5" fontFamily="var(--font-jost)" opacity="0.75">
-        {["A", "B", "C", "D", "E"].map((l, i) => (
-          <text key={l} x={x0 + i * (w / 4) - 2.5} y={top - 46}>
-            {l}
-          </text>
-        ))}
-        <text x={x0 + w / 2 - 24} y={ground + 44}>FRONT ELEVATION</text>
-        <text x={x0 - 50} y={(ground + top) / 2} transform={`rotate(-90 ${x0 - 50} ${(ground + top) / 2})`}>
-          G + 7
+        <text x={L - 80} y={(base + top) / 2} transform={`rotate(-90 ${L - 80} ${(base + top) / 2})`}>
+          RESIDENTIAL TOWER
         </text>
+        <text x={L - 10} y={ground + 22}>ELEVATION</text>
       </g>
     </svg>
   );
