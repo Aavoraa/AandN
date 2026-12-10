@@ -1,6 +1,6 @@
 import { images } from "@/content/site";
 import { BrandTag, FadeUp, RevealImage, RevealText, SectionLabel } from "./motion";
-import { ElevationDrawing, NorthPoint } from "./Blueprint";
+import { NorthPoint } from "./Blueprint";
 
 const stages = ["Planning", "Design coordination", "Construction", "Execution", "Finishing", "Handover"];
 
@@ -64,8 +64,7 @@ export default function Intro() {
 
           {/* Text + interior */}
           <div className="relative md:col-span-4 lg:col-span-5 lg:pl-8">
-            <ElevationDrawing className="pointer-events-none absolute -right-6 -top-24 hidden w-[78%] text-charcoal/25 lg:block" />
-            <div className="relative lg:pt-[22rem]">
+            <div className="relative lg:pt-48">
               <FadeUp>
                 <p className="lede max-w-md text-charcoal/80">
                   At A&amp;N Establishments, we believe every building begins with an idea and becomes meaningful through thoughtful
@@ -101,11 +100,8 @@ export default function Intro() {
           </div>
 
           {/* Mobile-only construction detail */}
-          <div className="grid grid-cols-2 gap-5 md:hidden">
+          <div className="w-2/3 md:hidden">
             <RevealImage src={images.buildFrame.src} alt={images.buildFrame.alt} sizes="(min-width: 768px) 70vw, 120vw" className="aspect-[3/4] w-full" parallax={0} />
-            <div className="flex items-end">
-              <ElevationDrawing className="w-full text-charcoal/40" />
-            </div>
           </div>
         </div>
       </div>
